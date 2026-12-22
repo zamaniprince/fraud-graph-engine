@@ -29,3 +29,9 @@ Makefile
 
 # Datasets (optional if large/local only)
 datasets/
+
+# Python runtime
+__pycache__/
+*.py[cod]
+.venv/
+*.db

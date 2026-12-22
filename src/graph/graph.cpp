@@ -1,10 +1,10 @@
-#include "graph.h"
+#include "graph/graph.h"
 #include <unordered_set>
 #include <stack>
 
 void Graph::addNode(const Node& node)
 {
-    nodes[node.id] = node;
+    nodes.insert_or_assign(node.id, node);
 
     // ensure adjacency exists
     adjacency.emplace(node.id, std::vector<Edge>{});
@@ -143,7 +143,7 @@ AccountFeatures Graph::extractFeatures(NodeID nodeId)
     }
 
     return f;
-}    
+}
 
 Dataset Graph::buildDataset()
 {
@@ -190,4 +190,4 @@ Dataset Graph::buildDataset()
     }
 
     return ds;
-} 
+}
