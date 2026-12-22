@@ -2,12 +2,13 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from typing import Any
+import os
 from .engine import FraudRiskEngine
 from .storage import SQLiteStore
 
 app = FastAPI(title="Zorryn Fraud & Risk Intelligence Engine", version="1.0.0",
               description="Explainable graph-based risk signals. Not an automated fraud verdict.")
-store = SQLiteStore()
+store = SQLiteStore(os.getenv("RISK_ENGINE_DB", "risk_engine.db"))
 engine = store.load()
 
 
@@ -34,6 +35,20 @@ def health():
 @app.get("/v1/summary")
 def summary():
     return engine.summary()
+
+
+@app.post("/v1/ingest", status_code=202)
+def ingest(payload: dict[str, Any]):
+    """Bulk-ingest a batch with entities first, then relationships."""
+    records = payload.get("records")
+    if not isinstance(records, list):
+        raise HTTPException(400, "records must be an array")
+    try:
+        engine.ingest_records(records)
+        store.save(engine)
+        return {"accepted": len(records), "summary": engine.summary()}
+    except (ValueError, TypeError, KeyError) as exc:
+        raise HTTPException(400, str(exc))
 
 
 @app.post("/v1/entities", status_code=201)
