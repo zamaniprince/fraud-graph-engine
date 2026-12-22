@@ -39,6 +39,18 @@ class EngineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             e.add_entity("x","device")
 
+    def test_ingest_batch_is_atomic(self):
+        e = self.sample()
+        before = e.summary()
+        with self.assertRaises(ValueError):
+            e.ingest_records([
+                {"record_type": "entity", "entity_id": "new-account", "entity_type": "account"},
+                {"record_type": "relationship", "source_id": "new-account",
+                 "target_id": "missing-device", "relationship": "USES_DEVICE"},
+            ])
+        self.assertEqual(e.summary(), before)
+        self.assertNotIn("new-account", e.entities)
+
     def test_sqlite_round_trip(self):
         e = self.sample()
         with tempfile.TemporaryDirectory() as tmp:
