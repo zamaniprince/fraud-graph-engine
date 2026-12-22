@@ -5,6 +5,7 @@ a prioritisation signal and must never be treated as proof of fraud.
 """
 from __future__ import annotations
 from collections import defaultdict, deque
+from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Iterable
@@ -103,6 +104,12 @@ class FraudRiskEngine:
                 self._device_accounts[a.entity_id].add(b.entity_id)
 
     def ingest_records(self, records: Iterable[dict[str, Any]]) -> None:
+        """Atomically ingest a batch: invalid records leave the engine unchanged."""
+        candidate = deepcopy(self)
+        candidate._ingest_records(records)
+        self.__dict__.update(candidate.__dict__)
+
+    def _ingest_records(self, records: Iterable[dict[str, Any]]) -> None:
         rows = list(records)
         for row in rows:
             if row.get("record_type", "entity").lower() == "entity":
