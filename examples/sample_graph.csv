@@ -1,0 +1,8 @@
+record_type,entity_id,entity_type,source_id,target_id,relationship,amount,occurred_at
+entity,farmer-001,account,,,,,
+entity,farmer-002,account,,,,,
+entity,farmer-003,account,,,,,
+entity,device-001,device,,,,,
+relationship,,,,farmer-001,device-001,USES_DEVICE,,
+relationship,,,,farmer-002,device-001,USES_DEVICE,,
+relationship,,,,farmer-003,device-001,USES_DEVICE,,
