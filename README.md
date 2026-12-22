@@ -49,7 +49,7 @@ Entity rows use record_type=entity; relationship rows use record_type=relationsh
 The transparent starter model combines shared-device cluster membership (20 points at the watch threshold; 35 at the high threshold), high transaction relationship velocity in a rolling 24-hour window, and high aggregate linked transaction value. Scores are capped at 100 and labelled low, moderate, high, or critical. These thresholds are configurable and are not empirically calibrated probabilities.
 
 ## Zorryn integration
-Zorryn remains the system of record for procurement and payment workflows. This service consumes permitted entity/relationship data and returns risk signals plus evidence. Zorryn's policy layer—not this engine—decides whether a workflow proceeds, requires review, or is escalated. The engine does not hold funds.
+Zorryn remains the system of record for procurement and payment workflows. This service consumes permitted entity/relationship data and returns risk signals plus evidence. Zorryn's policy layer,not this engine, decides whether a workflow proceeds, requires review, or is escalated. The engine does not hold funds.
 
 ## Before production
 1. Define canonical Zorryn entity/event schemas and tenant isolation.
