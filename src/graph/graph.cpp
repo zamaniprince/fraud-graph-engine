@@ -1,4 +1,4 @@
-#include "graph.h"
+#include "graph/graph.h"
 #include <unordered_set>
 #include <stack>
 
@@ -143,7 +143,7 @@ AccountFeatures Graph::extractFeatures(NodeID nodeId)
     }
 
     return f;
-}    
+}
 
 Dataset Graph::buildDataset()
 {
@@ -190,4 +190,4 @@ Dataset Graph::buildDataset()
     }
 
     return ds;
-} 
+}
