@@ -117,7 +117,7 @@ class FraudRiskEngine:
                 self.add_relationship(
                     row.get("source_id"), row.get("target_id"),
                     row.get("relationship", row.get("kind")),
-                    amount=row.get("amount"), occurred_at=row.get("occurred_at", row.get("timestamp")),
+                    amount=(row.get("amount") or None), occurred_at=row.get("occurred_at", row.get("timestamp")),
                     **(row.get("attributes") or {}))
 
     def shared_device_groups(self) -> list[dict[str, Any]]:
