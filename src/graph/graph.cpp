@@ -4,7 +4,7 @@
 
 void Graph::addNode(const Node& node)
 {
-    nodes[node.id] = node;
+    nodes.insert_or_assign(node.id, node);
 
     // ensure adjacency exists
     adjacency.emplace(node.id, std::vector<Edge>{});
